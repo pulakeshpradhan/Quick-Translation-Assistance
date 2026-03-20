@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Translation Assistance</title>
+  <style>
+    :root {
+      --primary: #589632;
+      --primary-hover: #467728;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #f0e64a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, system-ui, sans-serif; }
+
+    body {
+      width: 320px;
+      height: 230px;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header with modern gradient */
+    .header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 2px;
+      background: linear-gradient(to right, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 12px 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: hidden;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .select-wrapper {
+      position: relative;
+    }
+
+    select, input {
+      width: 100%;
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: all 0.2s ease;
+      appearance: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+    }
+
+    input[type="text"] {
+       font-family: monospace;
+       font-size: 0.75rem;
+    }
+
+    .select-wrapper::after {
+      content: '▼';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Premium Button Style */
+    .save-btn {
+      margin-top: 4px;
+      background: linear-gradient(to bottom right, var(--primary), var(--primary-hover));
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(to bottom right, #4f46e5, #4338ca);
+    }
+
+    .save-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Status Notification Popup */
+    #status {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 20px;
+      background-color: #10b981;
+      color: white;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    #status.visible {
+      opacity: 1;
+    }
+
+    /* Scrollbar */
+    .content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .content::-webkit-scrollbar-thumb {
+      background-color: var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Quick Translation Assistance</h1>
+    <p>Select your native language</p>
+  </div>
+
+  <div class="content">
+    <div class="form-group">
+      <label for="languageSelect">Select Native Script</label>
+      <div class="select-wrapper">
+        <select id="languageSelect">
+          <option value="Afrikaans">Afrikaans</option>
+          <option value="Albanian">Albanian</option>
+          <option value="Amharic">Amharic</option>
+          <option value="Arabic">Arabic</option>
+          <option value="Armenian">Armenian</option>
+          <option value="Assamese">Assamese</option>
+          <option value="Aymara">Aymara</option>
+          <option value="Azerbaijani">Azerbaijani</option>
+          <option value="Bambara">Bambara</option>
+          <option value="Basque">Basque</option>
+          <option value="Belarusian">Belarusian</option>
+          <option value="Bengali" selected>Bengali (বাংলা)</option>
+          <option value="Bhojpuri">Bhojpuri</option>
+          <option value="Bosnian">Bosnian</option>
+          <option value="Bulgarian">Bulgarian</option>
+          <option value="Catalan">Catalan</option>
+          <option value="Cebuano">Cebuano</option>
+          <option value="Chichewa">Chichewa</option>
+          <option value="Chinese (Simplified)">Chinese (简体中文)</option>
+          <option value="Chinese (Traditional)">Chinese (繁體中文)</option>
+          <option value="Corsican">Corsican</option>
+          <option value="Croatian">Croatian</option>
+          <option value="Czech">Czech</option>
+          <option value="Danish">Danish</option>
+          <option value="Dhivehi">Dhivehi</option>
+          <option value="Dogri">Dogri</option>
+          <option value="Dutch">Dutch</option>
+          <option value="English">English</option>
+          <option value="Esperanto">Esperanto</option>
+          <option value="Estonian">Estonian</option>
+          <option value="Ewe">Ewe</option>
+          <option value="Filipino">Filipino</option>
+          <option value="Finnish">Finnish</option>
+          <option value="French">French</option>
+          <option value="Frisian">Frisian</option>
+          <option value="Galician">Galician</option>
+          <option value="Georgian">Georgian</option>
+          <option value="German">German</option>
+          <option value="Greek">Greek</option>
+          <option value="Guarani">Guarani</option>
+          <option value="Gujarati">Gujarati (ગુજરાતી)</option>
+          <option value="Haitian Creole">Haitian Creole</option>
+          <option value="Hausa">Hausa</option>
+          <option value="Hawaiian">Hawaiian</option>
+          <option value="Hebrew">Hebrew</option>
+          <option value="Hindi">Hindi (हिन्दी)</option>
+          <option value="Hmong">Hmong</option>
+          <option value="Hungarian">Hungarian</option>
+          <option value="Icelandic">Icelandic</option>
+          <option value="Igbo">Igbo</option>
+          <option value="Ilocano">Ilocano</option>
+          <option value="Indonesian">Indonesian</option>
+          <option value="Irish">Irish</option>
+          <option value="Italian">Italian</option>
+          <option value="Japanese">Japanese (日本語)</option>
+          <option value="Javanese">Javanese</option>
+          <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+          <option value="Kazakh">Kazakh</option>
+          <option value="Khmer">Khmer</option>
+          <option value="Kinyarwanda">Kinyarwanda</option>
+          <option value="Konkani">Konkani</option>
+          <option value="Korean">Korean (한국어)</option>
+          <option value="Krio">Krio</option>
+          <option value="Kurdish (Kurmanji)">Kurdish (Kurmanji)</option>
+          <option value="Kurdish (Sorani)">Kurdish (Sorani)</option>
+          <option value="Kyrgyz">Kyrgyz</option>
+          <option value="Lao">Lao</option>
+          <option value="Latin">Latin</option>
+          <option value="Latvian">Latvian</option>
+          <option value="Lingala">Lingala</option>
+          <option value="Lithuanian">Lithuanian</option>
+          <option value="Luganda">Luganda</option>
+          <option value="Luxembourgish">Luxembourgish</option>
+          <option value="Macedonian">Macedonian</option>
+          <option value="Maithili">Maithili</option>
+          <option value="Malagasy">Malagasy</option>
+          <option value="Malay">Malay</option>
+          <option value="Malayalam">Malayalam (മലയാളം)</option>
+          <option value="Maltese">Maltese</option>
+          <option value="Maori">Maori</option>
+          <option value="Marathi">Marathi (मराठी)</option>
+          <option value="Meiteilon (Manipuri)">Meiteilon (Manipuri)</option>
+          <option value="Mizo">Mizo</option>
+          <option value="Mongolian">Mongolian</option>
+          <option value="Myanmar (Burmese)">Myanmar (မြန်မာ)</option>
+          <option value="Nepali">Nepali (नेपाली)</option>
+          <option value="Norwegian">Norwegian</option>
+          <option value="Odia (Oriya)">Odia (ଓଡ଼ିଆ)</option>
+          <option value="Oromo">Oromo</option>
+          <option value="Pashto">Pashto</option>
+          <option value="Persian">Persian (فارسی)</option>
+          <option value="Polish">Polish</option>
+          <option value="Portuguese">Portuguese</option>
+          <option value="Punjabi">Punjabi (ਪੰਜਾਬੀ)</option>
+          <option value="Quechua">Quechua</option>
+          <option value="Romanian">Romanian</option>
+          <option value="Russian">Russian (Русский)</option>
+          <option value="Samoan">Samoan</option>
+          <option value="Sanskrit">Sanskrit (संस्कृतम्)</option>
+          <option value="Scots Gaelic">Scots Gaelic</option>
+          <option value="Sepedi">Sepedi</option>
+          <option value="Serbian">Serbian</option>
+          <option value="Sesotho">Sesotho</option>
+          <option value="Shona">Shona</option>
+          <option value="Sindhi">Sindhi</option>
+          <option value="Sinhala">Sinhala (සිංහල)</option>
+          <option value="Slovak">Slovak</option>
+          <option value="Slovenian">Slovenian</option>
+          <option value="Somali">Somali</option>
+          <option value="Spanish">Spanish</option>
+          <option value="Sundanese">Sundanese</option>
+          <option value="Swahili">Swahili</option>
+          <option value="Swedish">Swedish</option>
+          <option value="Tajik">Tajik</option>
+          <option value="Tamil">Tamil (தமிழ்)</option>
+          <option value="Tatar">Tatar</option>
+          <option value="Telugu">Telugu (తెలుగు)</option>
+          <option value="Thai">Thai (ไทย)</option>
+          <option value="Tigrinya">Tigrinya</option>
+          <option value="Tsonga">Tsonga</option>
+          <option value="Turkish">Turkish</option>
+          <option value="Turkmen">Turkmen</option>
+          <option value="Twi">Twi</option>
+          <option value="Ukrainian">Ukrainian</option>
+          <option value="Urdu">Urdu (اردو)</option>
+          <option value="Uyghur">Uyghur</option>
+          <option value="Uzbek">Uzbek</option>
+          <option value="Vietnamese">Vietnamese</option>
+          <option value="Welsh">Welsh</option>
+          <option value="Xhosa">Xhosa</option>
+          <option value="Yiddish">Yiddish</option>
+          <option value="Yoruba">Yoruba</option>
+          <option value="Zulu">Zulu</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group" id="urlGroup" style="display:none;">
+      <label for="searchUrl">Search URL (Advanced)</label>
+      <input type="text" id="searchUrl" value="https://www.google.com/search?udm=50&aep=11&q=">
+    </div>
+
+    <button class="save-btn" id="saveBtn">Set Translation Hub</button>
+  </div>
+
+  <div id="status">Preference Updated!</div>
+  <script src="popup.js"></script>
+</body>
+</html>
